@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karteek Sheri — GPU Software Development Engineer</title>
+  <meta name="description" content="Karteek Sheri — GPU Software Development Engineer with 8+ years of experience across Intel graphics functional simulation, video processing pipelines, heterogeneous GPU/HPC computing, and high-performance C++ systems.">
+  <meta property="og:title" content="Karteek Sheri — GPU Software Development Engineer">
+  <meta property="og:description" content="8+ years in GPU architecture simulation, video processing pipelines, heterogeneous computing (CUDA, DPC++, OpenCL), and C++ systems engineering.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#09090b">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Cpath d='M9 9v14M9 16l7-7M12.5 12.5L21 23' stroke='%2360a5fa' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+  <!-- Typography: Inter & JetBrains Mono with crisp system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Pre-paint theme guard to prevent FOUC -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.add('js-reveal');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- =====================================================================
+       Sticky Glassmorphic Header
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="Karteek Sheri Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>~/karteek.sheri</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#work" class="nav-link" data-nav="work">Work</a>
+        <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
+        <a href="#capabilities" class="nav-link" data-nav="capabilities">Stack</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm nav-resume-desktop" data-action="print-resume" title="Print or save portfolio as PDF resume">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Resume PDF</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" aria-pressed="false" title="Switch light / dark theme">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="mobile-menu-toggle" class="icon-btn mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="#work" class="mobile-nav-link" data-nav="work">Selected Work <span>&rarr;</span></a></li>
+      <li><a href="#experience" class="mobile-nav-link" data-nav="experience">Experience &amp; Education <span>&rarr;</span></a></li>
+      <li><a href="#capabilities" class="mobile-nav-link" data-nav="capabilities">Technical Stack <span>&rarr;</span></a></li>
+      <li><a href="#contact" class="mobile-nav-link" data-nav="contact">Contact <span>&rarr;</span></a></li>
+    </ul>
+    <div class="mobile-nav-actions">
+      <button type="button" class="btn btn-secondary btn-sm" style="width: 100%;" data-action="print-resume">
+        Print / Save Resume PDF
+      </button>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         Hero Section
+         =================================================================== -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>GPU SDE at Intel &middot; Bengaluru, India</span>
+          </div>
+
+          <h1 class="hero-title">
+            Karteek Sheri
+            <span class="hero-title-accent"><br>GPU Software Development Engineer.</span>
+          </h1>
+
+          <div class="print-only print-contact-bar">
+            <span>sherikarteek@gmail.com</span>
+            <span>(+91) 9959922319</span>
+            <span>Bengaluru, India</span>
+            <span>linkedin.com/in/karteeksheri</span>
+          </div>
+
+          <p class="hero-summary">
+            Proactive systems and graphics engineer with 8+ years of experience building functional GPU simulators,
+            video processing pipelines, and heterogeneous CPU/GPU computing workloads. Focused on architectural correctness,
+            low-level C++ performance, and cross-functional collaboration across hardware, validation, and driver teams.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              <span>Explore Engineering Work</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <button type="button" class="btn btn-ghost" data-action="print-resume">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="highlights-grid" data-reveal>
+          <div class="highlight-cell">
+            <span class="highlight-label">Experience</span>
+            <span class="highlight-value">8+ Years (Since 2017)</span>
+          </div>
+          <div class="highlight-cell">
+            <span class="highlight-label">Primary Domain</span>
+            <span class="highlight-value">GPU Sim &amp; Video Pipelines</span>
+          </div>
+          <div class="highlight-cell">
+            <span class="highlight-label">Heterogeneous Stack</span>
+            <span class="highlight-value">C++ &middot; CUDA &middot; DPC++ &middot; OpenCL</span>
+          </div>
+          <div class="highlight-cell">
+            <span class="highlight-label">Location</span>
+            <span class="highlight-value">Bengaluru, India</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Selected Work / Engineering Highlights
+         =================================================================== -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-eyebrow">01 / Selected Engineering Work</span>
+            <h2 class="section-title">Architecture, Simulation &amp; Systems</h2>
+            <p class="section-subtitle">
+              Key engineering initiatives spanning next-generation Intel graphics pipelines, heterogeneous GPU acceleration, and lock-free C++ infrastructure.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+              All <span class="filter-count">4</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="simulation" aria-pressed="false">
+              GPU &amp; Media <span class="filter-count">2</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="hpc" aria-pressed="false">
+              HPC &amp; C++ <span class="filter-count">2</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Card 1 -->
+          <article class="project-card" data-category="simulation" data-reveal>
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="30" width="76" height="48" rx="8" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" fill="var(--bg-surface)" />
+                <text x="46" y="51" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="9.5" font-weight="600">ARCH SPEC</text>
+                <text x="46" y="65" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">Media Pipe</text>
+
+                <path d="M84 54 H116" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3" />
+                <polygon points="116,50 123,54 116,58" fill="var(--accent)" />
+
+                <rect x="125" y="18" width="110" height="72" rx="10" stroke="var(--accent)" stroke-width="1.5" fill="var(--accent-soft)" />
+                <text x="180" y="45" text-anchor="middle" fill="var(--accent-text)" font-family="var(--font-mono)" font-size="9.5" font-weight="600">GOLDEN MODEL</text>
+                <text x="180" y="60" text-anchor="middle" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="8">Functional Sim</text>
+                <text x="180" y="74" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="7.5">Bit-Exact Ref</text>
+
+                <path d="M235 42 H268" stroke="var(--accent)" stroke-width="1.5" />
+                <polygon points="268,38 275,42 268,46" fill="var(--accent)" />
+                <path d="M235 66 H268" stroke="var(--accent)" stroke-width="1.5" />
+                <polygon points="268,62 275,66 268,70" fill="var(--accent)" />
+
+                <rect x="277" y="24" width="75" height="28" rx="6" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" fill="var(--bg-surface)" />
+                <text x="314" y="41" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="8.5">HW VAL</text>
+
+                <rect x="277" y="60" width="75" height="28" rx="6" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" fill="var(--bg-surface)" />
+                <text x="314" y="77" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="8.5">EARLY DRV</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-org">Intel Technology India</span>
+                <span>2021 &ndash; Present</span>
+              </div>
+              <h3 class="project-title">Next-Gen GPU Video Pipeline Functional Simulator</h3>
+              <p class="project-desc">
+                Core contributor to the functional reference simulator for upcoming Intel graphics architectures, serving simultaneously as the golden model for hardware validation and early driver bring-up.
+              </p>
+              <div class="tag-list">
+                <span class="tag">C++</span>
+                <span class="tag">Video Pipelines</span>
+                <span class="tag">Architecture Sim</span>
+                <span class="tag">Perforce</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-impact">Golden Ref &amp; Driver Target</span>
+                <button type="button" class="case-study-trigger" data-project-id="gpu-simulator">
+                  <span>Case Study</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="project-card" data-category="simulation" data-reveal>
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="22" width="90" height="66" rx="8" stroke="currentColor" stroke-opacity="0.2" fill="var(--bg-surface)" />
+                <rect x="24" y="34" width="32" height="22" rx="3" stroke="currentColor" stroke-opacity="0.3" />
+                <rect x="62" y="34" width="32" height="22" rx="3" stroke="var(--accent)" fill="var(--accent-soft)" />
+                <text x="59" y="75" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">SCALE + ENHANCE</text>
+
+                <path d="M106 55 H138" stroke="var(--accent)" stroke-width="1.5" />
+                <polygon points="138,51 145,55 138,59" fill="var(--accent)" />
+
+                <rect x="147" y="18" width="199" height="74" rx="10" stroke="currentColor" stroke-opacity="0.2" fill="var(--bg-surface)" />
+                <path d="M165 72 L195 54 L225 60 L255 38 L285 44 L322 28" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="255" cy="38" r="3.5" fill="var(--accent)" />
+                <circle cx="322" cy="28" r="3.5" fill="var(--status-green)" />
+                <text x="165" y="34" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="8.5" font-weight="600">CODEC QUALITY METRICS</text>
+                <text x="165" y="83" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="7.5">Workload Enablement &amp; Encode Fidelity</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-org">Intel Technology India</span>
+                <span>Media Algorithms</span>
+              </div>
+              <h3 class="project-title">Video Enhancement, Scaling &amp; Codec Quality Metrics</h3>
+              <p class="project-desc">
+                Implemented advanced video enhancement and scaling algorithms alongside codec quality-metric pipelines to measure, validate, and improve hardware video encoding fidelity.
+              </p>
+              <div class="tag-list">
+                <span class="tag">C++</span>
+                <span class="tag">Python</span>
+                <span class="tag">Video Codecs</span>
+                <span class="tag">Intel VTune</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-impact">Encode Quality &amp; Workloads</span>
+                <button type="button" class="case-study-trigger" data-project-id="video-codecs">
+                  <span>Case Study</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="project-card" data-category="hpc" data-reveal>
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="26" width="84" height="58" rx="8" stroke="currentColor" stroke-opacity="0.2" fill="var(--bg-surface)" />
+                <text x="56" y="51" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="9" font-weight="600">CPU HOST</text>
+                <text x="56" y="66" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="7.5">Legacy C++</text>
+
+                <path d="M100 55 H134" stroke="var(--accent)" stroke-width="1.5" />
+                <polygon points="134,51 141,55 134,59" fill="var(--accent)" />
+
+                <rect x="143" y="16" width="126" height="78" rx="10" stroke="var(--accent)" stroke-width="1.4" fill="var(--accent-soft)" />
+                <text x="206" y="34" text-anchor="middle" fill="var(--accent-text)" font-family="var(--font-mono)" font-size="8.5" font-weight="600">GPU ACCELERATORS</text>
+                <rect x="155" y="44" width="22" height="16" rx="3" fill="var(--bg-surface)" stroke="var(--accent)" stroke-opacity="0.5" />
+                <rect x="182" y="44" width="22" height="16" rx="3" fill="var(--bg-surface)" stroke="var(--accent)" stroke-opacity="0.5" />
+                <rect x="209" y="44" width="22" height="16" rx="3" fill="var(--bg-surface)" stroke="var(--accent)" stroke-opacity="0.5" />
+                <rect x="236" y="44" width="22" height="16" rx="3" fill="var(--bg-surface)" stroke="var(--accent)" stroke-opacity="0.5" />
+                <text x="206" y="79" text-anchor="middle" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="7.5">Parallel Kernels + Mem Tune</text>
+
+                <path d="M271 55 H295" stroke="var(--status-green)" stroke-width="1.5" />
+                <polygon points="295,51 302,55 295,59" fill="var(--status-green)" />
+
+                <rect x="304" y="31" width="46" height="48" rx="8" stroke="var(--status-green)" stroke-opacity="0.6" fill="var(--status-green-soft)" />
+                <text x="327" y="53" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="8.5" font-weight="600">PROD</text>
+                <text x="327" y="66" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="7.5">SOP</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-org">TCS &ndash; CoE R&amp;D</span>
+                <span>2020 &ndash; 2021</span>
+              </div>
+              <h3 class="project-title">Heterogeneous C++ Image Processing Port (POC to Prod)</h3>
+              <p class="project-desc">
+                Led the proof-of-concept porting a large C++ image processing codebase onto heterogeneous CPU/GPU infrastructure, converting the customer win into a full-scale production program.
+              </p>
+              <div class="tag-list">
+                <span class="tag">CUDA / OpenCL</span>
+                <span class="tag">DPC++</span>
+                <span class="tag">NVIDIA Nsight</span>
+                <span class="tag">SLES / Ubuntu</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-impact">POC &rarr; Full-Scale Delivery</span>
+                <button type="button" class="case-study-trigger" data-project-id="heterogeneous-port">
+                  <span>Case Study</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="project-card" data-category="hpc" data-reveal>
+            <div class="project-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="20" y="34" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">MUTEX</text>
+                <rect x="74" y="24" width="60" height="14" rx="3" fill="var(--bg-surface)" stroke="currentColor" stroke-opacity="0.2" />
+                <rect x="140" y="24" width="44" height="14" rx="3" fill="var(--error-soft)" stroke="var(--error)" stroke-opacity="0.6" />
+                <rect x="190" y="24" width="65" height="14" rx="3" fill="var(--bg-surface)" stroke="currentColor" stroke-opacity="0.2" />
+                <text x="162" y="34" text-anchor="middle" fill="var(--error)" font-family="var(--font-mono)" font-size="7">WAIT</text>
+
+                <text x="20" y="66" fill="var(--accent-text)" font-family="var(--font-mono)" font-size="8" font-weight="600">ATOMIC</text>
+                <rect x="74" y="55" width="72" height="14" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" />
+                <rect x="150" y="55" width="72" height="14" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" />
+                <rect x="226" y="55" width="72" height="14" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" />
+                <rect x="302" y="55" width="40" height="14" rx="3" fill="var(--status-green-soft)" stroke="var(--status-green)" />
+
+                <text x="74" y="90" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="7.5">Static C++ Libs &middot; IPC / ITC &middot; Lock-Free Synchronization</text>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-org">TCS &ndash; R&amp;D</span>
+                <span>2017 &ndash; 2020</span>
+              </div>
+              <h3 class="project-title">Lock-Free Synchronization &amp; Static C++ Libraries</h3>
+              <p class="project-desc">
+                Architected performance-critical static C++ libraries, debugged complex multi-threaded IPC/ITC bottlenecks, and ran an R&amp;D POC replacing mutexes with atomic operations.
+              </p>
+              <div class="tag-list">
+                <span class="tag">C++</span>
+                <span class="tag">Atomics</span>
+                <span class="tag">IPC / ITC</span>
+                <span class="tag">Multi-Threading</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-impact">Low-Contention Concurrency</span>
+                <button type="button" class="case-study-trigger" data-project-id="lockfree-cpp">
+                  <span>Case Study</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Experience & Career Timeline
+         =================================================================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-eyebrow">02 / Career Timeline</span>
+            <h2 class="section-title">Experience &amp; Education</h2>
+            <p class="section-subtitle">
+              Progression from low-level multi-threaded C++ libraries and heterogeneous HPC porting to next-gen GPU video pipeline simulation at Intel.
+            </p>
+          </div>
+          <button type="button" id="toggle-all-timeline" class="btn btn-secondary btn-sm no-print">
+            Expand All Details
+          </button>
+        </div>
+
+        <ol class="timeline">
+          <!-- Role 1: Intel -->
+          <li class="timeline-item is-current is-expanded" data-reveal>
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-header">
+              <div class="timeline-top">
+                <div>
+                  <h3 class="timeline-role">GPU Software Development Engineer (GPU SDE)</h3>
+                  <p class="timeline-company">Intel Technology India Pvt. Ltd. &middot; Bengaluru</p>
+                </div>
+                <span class="timeline-period">Apr 2021 &ndash; Present</span>
+              </div>
+              <p class="timeline-summary">
+                Building the functional reference simulator for next-generation Intel graphics architectures, focusing on video processing pipelines, enhancement algorithms, and codec quality.
+              </p>
+              <button type="button" class="timeline-toggle" aria-expanded="true" aria-controls="exp-intel">
+                <span>Key Impact &amp; Responsibilities</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div id="exp-intel" class="timeline-details-wrap">
+              <div class="timeline-details-inner">
+                <ul class="timeline-bullets">
+                  <li>Developing the functional simulator for next-gen Intel graphics products with an emphasis on video processing pipelines.</li>
+                  <li>Serving as the golden reference model for architectural functional correctness, hardware validation, and early driver validation targets.</li>
+                  <li>Implementing advanced video enhancement and scaling algorithms inside the pipeline model.</li>
+                  <li>Delivering codec quality-metric features that drive measurable improvements in video encoding quality.</li>
+                  <li>Creating, enabling, and validating key media workloads across global architecture, hardware design, and validation teams.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- Role 2: TCS CoE R&D -->
+          <li class="timeline-item" data-reveal>
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-header">
+              <div class="timeline-top">
+                <div>
+                  <h3 class="timeline-role">HPC Developer (Systems Engineer)</h3>
+                  <p class="timeline-company">TCS &ndash; Center of Excellence R&amp;D</p>
+                </div>
+                <span class="timeline-period">Feb 2020 &ndash; Apr 2021</span>
+              </div>
+              <p class="timeline-summary">
+                Assessed, parallelized, optimized, and deployed large-scale Scientific Computing, Bioinformatics, and Image Processing workloads across heterogeneous CPU and GPU infrastructure.
+              </p>
+              <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="exp-tcs-hpc">
+                <span>Key Impact &amp; Responsibilities</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div id="exp-tcs-hpc" class="timeline-details-wrap">
+              <div class="timeline-details-inner">
+                <ul class="timeline-bullets">
+                  <li>Tuned applications end-to-end across CPU, GPU accelerators, and memory hierarchies on Ubuntu and SLES Linux environments.</li>
+                  <li>Led a proof-of-concept initiative porting a large C++ image processing codebase onto a heterogeneous computing platform.</li>
+                  <li>Presented the architecture and benchmark solution directly to the customer, converting the POC into a full-scale project.</li>
+                  <li>Helped draft the Standard Operating Procedure (SOP) document and led the engineering team to successful delivery.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <!-- Role 3: TCS R&D -->
+          <li class="timeline-item" data-reveal>
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-header">
+              <div class="timeline-top">
+                <div>
+                  <h3 class="timeline-role">C++ Developer (Systems Engineer)</h3>
+                  <p class="timeline-company">TCS &ndash; R&amp;D</p>
+                </div>
+                <span class="timeline-period">Aug 2017 &ndash; Feb 2020</span>
+              </div>
+              <p class="timeline-summary">
+                Engineered static C++ libraries and high-throughput multi-threaded systems with a focus on concurrency, memory efficiency, and architectural maintainability.
+              </p>
+              <button type="button" class="timeline-toggle" aria-expanded="false" aria-controls="exp-tcs-cpp">
+                <span>Key Impact &amp; Responsibilities</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div id="exp-tcs-cpp" class="timeline-details-wrap">
+              <div class="timeline-details-inner">
+                <ul class="timeline-bullets">
+                  <li>Developed and continuously enhanced static C++ libraries prioritizing runtime performance, scalability, and long-term maintainability.</li>
+                  <li>Delivered substantial throughput improvements through profiling-guided code optimization and architectural refinements.</li>
+                  <li>Analyzed and debugged complex multi-threaded codebases with deep focus on inter-process and inter-thread communication (IPC/ITC).</li>
+                  <li>Conducted an internal R&amp;D proof-of-concept evaluating lock-free atomic operations as a replacement for mutex-based synchronization.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Education -->
+        <div class="education-card" data-reveal>
+          <div class="education-main">
+            <span class="section-eyebrow" style="font-size: 0.7rem;">Education</span>
+            <h3 class="education-degree">Bachelor's in Electrical and Electronics Engineering</h3>
+            <p class="education-school">Gokaraju Rangaraju Institute of Engineering and Technology (GRIET)</p>
+          </div>
+          <div class="education-meta">
+            <span class="timeline-period">2013 &ndash; 2017</span>
+            <span class="tag">GPA: 80%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Capabilities & Technical Stack
+         =================================================================== -->
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">03 / Capabilities &amp; Stack</span>
+          <h2 class="section-title">Languages, Accelerators &amp; Profiling Toolchain</h2>
+          <p class="section-subtitle">
+            Core systems technologies, parallel compute APIs, and hardware-level profiling tools used in production.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <div class="capability-card" data-reveal>
+            <div class="capability-head">
+              <div class="capability-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="capability-title">Systems &amp; Scripting Languages</h3>
+            </div>
+            <p class="capability-desc">
+              Performance-first systems design paired with automation scripting and architectural modeling.
+            </p>
+            <div class="tag-list">
+              <span class="tag">C++</span>
+              <span class="tag">Python</span>
+              <span class="tag">Ruby</span>
+              <span class="tag">UML Modeling</span>
+              <span class="tag">IPC / ITC</span>
+              <span class="tag">Atomics</span>
+            </div>
+          </div>
+
+          <div class="capability-card" data-reveal>
+            <div class="capability-head">
+              <div class="capability-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                  <line x1="20" y1="9" x2="23" y2="9"></line>
+                  <line x1="20" y1="14" x2="23" y2="14"></line>
+                  <line x1="1" y1="9" x2="4" y2="9"></line>
+                  <line x1="1" y1="14" x2="4" y2="14"></line>
+                </svg>
+              </div>
+              <h3 class="capability-title">GPU &amp; Parallel Computing</h3>
+            </div>
+            <p class="capability-desc">
+              Heterogeneous workload parallelization across CPUs, GPUs, and memory subsystems.
+            </p>
+            <div class="tag-list">
+              <span class="tag">CUDA</span>
+              <span class="tag">DPC++</span>
+              <span class="tag">OpenCL</span>
+              <span class="tag">OpenMP</span>
+              <span class="tag">MPI</span>
+              <span class="tag">Video Pipelines</span>
+            </div>
+          </div>
+
+          <div class="capability-card" data-reveal>
+            <div class="capability-head">
+              <div class="capability-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+              </div>
+              <h3 class="capability-title">Compilers &amp; Performance Profilers</h3>
+            </div>
+            <p class="capability-desc">
+              Hardware-aware hotspot analysis, kernel profiling, and toolchain optimization across Intel and NVIDIA stacks.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Intel ICC</span>
+              <span class="tag">Intel VTune</span>
+              <span class="tag">NVIDIA NVCC</span>
+              <span class="tag">NVIDIA Nsight</span>
+              <span class="tag">NVVP</span>
+              <span class="tag">nvprof</span>
+            </div>
+          </div>
+
+          <div class="capability-card" data-reveal>
+            <div class="capability-head">
+              <div class="capability-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"></polyline>
+                  <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+              </div>
+              <h3 class="capability-title">Engineering Workflow &amp; OS</h3>
+            </div>
+            <p class="capability-desc">
+              Large-scale enterprise version control, build automation, and Linux production environments.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Ubuntu / SLES Linux</span>
+              <span class="tag">Visual Studio</span>
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="tag">Perforce</span>
+              <span class="tag">Make</span>
+              <span class="tag">JIRA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Contact Section
+         =================================================================== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">04 / Contact</span>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="section-subtitle">
+            Open to conversations around GPU architecture, media pipelines, heterogeneous systems engineering, and technical leadership.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact Info -->
+          <div class="contact-card" data-reveal>
+            <p class="contact-lead">
+              Based in <strong>Bengaluru, India</strong> and experienced collaborating across global time zones. Copy my email or phone directly, or send a note using the form.
+            </p>
+
+            <div class="contact-row">
+              <div class="copy-box">
+                <span class="copy-value" id="email-value">sherikarteek@gmail.com</span>
+                <button type="button" class="copy-btn" data-copy-target="sherikarteek@gmail.com" data-copy-label="Email">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+
+              <div class="copy-box">
+                <span class="copy-value" id="phone-value">(+91) 9959922319</span>
+                <button type="button" class="copy-btn" data-copy-target="+919959922319" data-copy-label="Phone">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="https://www.linkedin.com/in/karteeksheri" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="mailto:sherikarteek@gmail.com" class="social-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Email Client</span>
+              </a>
+
+              <a href="tel:+919959922319" class="social-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>Call</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Validated Mailto Contact Form -->
+          <div class="contact-form-card" data-reveal>
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="contact-name">Your Name</label>
+                  <input id="contact-name" name="name" type="text" class="input" placeholder="Jane Doe" autocomplete="name" required aria-describedby="err-name">
+                  <span id="err-name" class="field-error" role="alert"></span>
+                </div>
+
+                <div class="field">
+                  <label for="contact-email">Your Email</label>
+                  <input id="contact-email" name="email" type="email" class="input" placeholder="jane@company.com" autocomplete="email" required aria-describedby="err-email">
+                  <span id="err-email" class="field-error" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="contact-topic">Topic</label>
+                <select id="contact-topic" name="topic" class="select">
+                  <option value="Engineering Role / Opportunity">Engineering Role / Opportunity</option>
+                  <option value="GPU / Video Architecture Discussion">GPU / Video Architecture Discussion</option>
+                  <option value="HPC & Heterogeneous Systems">HPC &amp; Heterogeneous Systems</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" class="textarea" placeholder="Share a brief note about your team, project, or question..." required aria-describedby="err-message"></textarea>
+                <span id="err-message" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="form-actions">
+                <span class="form-note">Opens your mail app (zero backend tracking)</span>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" id="copy-draft-btn" class="btn btn-secondary btn-sm">Copy Draft</button>
+                  <button type="submit" class="btn btn-primary btn-sm">Send Message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="current-year">2026</span> Karteek Sheri &middot; Built with plain HTML, CSS &amp; vanilla JS.</span>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="https://www.linkedin.com/in/karteeksheri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="btn-ghost" style="padding: 0; font-size: inherit;" data-action="print-resume">Print Resume</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Case Study Modal Dialog
+       ===================================================================== -->
+  <div id="case-study-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p id="modal-eyebrow" class="modal-eyebrow"></p>
+          <h2 id="modal-title" class="modal-title"></h2>
+        </div>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Close case study">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Context &amp; Problem</p>
+          <p id="modal-problem" class="modal-text"></p>
+        </div>
+        <div>
+          <p class="modal-section-label">Engineering Execution</p>
+          <ul id="modal-highlights" class="modal-list"></ul>
+        </div>
+        <div>
+          <p class="modal-section-label">Outcome &amp; Impact</p>
+          <p id="modal-impact" class="modal-text"></p>
+        </div>
+        <div>
+          <p class="modal-section-label">Technologies &amp; Tooling</p>
+          <div id="modal-tags" class="tag-list"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span id="modal-scope" class="project-impact"></span>
+        <a href="#contact" id="modal-discuss-btn" class="btn btn-primary btn-sm">Discuss This Work</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="js/main.js"></script>
+</body>
+</html>
