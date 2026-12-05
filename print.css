@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Print Stylesheet — Clean Resume / PDF Layout
+   ========================================================================== */
+
+@media print {
+  @page {
+    margin: 14mm 15mm;
+    size: A4;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  /* Hide interactive & non-resume chrome */
+  .site-header,
+  .mobile-nav,
+  .hero::before,
+  .hero::after,
+  .status-pill,
+  .hero-actions,
+  .filter-bar,
+  .project-visual,
+  .project-footer,
+  .timeline-toggle,
+  .contact-form-card,
+  .copy-btn,
+  .site-footer,
+  .modal-backdrop,
+  .toast,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .container {
+    max-width: 100%;
+    padding-inline: 0;
+  }
+
+  .hero {
+    padding-block: 0 14pt;
+    border-bottom: 1.5pt solid #111111;
+  }
+
+  .hero-title {
+    font-size: 20pt;
+    margin-bottom: 4pt;
+  }
+
+  .hero-summary {
+    font-size: 9.5pt;
+    margin-bottom: 10pt;
+  }
+
+  .print-contact-bar {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6pt 14pt;
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+    margin-bottom: 10pt;
+    color: #27272a !important;
+  }
+
+  .highlights-grid {
+    border: 0.75pt solid #d4d4d8;
+    border-radius: 0;
+    margin-top: 8pt;
+  }
+
+  .highlight-cell {
+    padding: 6pt 8pt;
+    border-color: #d4d4d8 !important;
+  }
+
+  .section {
+    padding-block: 12pt;
+    border-top: 0.75pt solid #d4d4d8;
+  }
+
+  .section-header,
+  .section-header-row {
+    margin-bottom: 10pt;
+  }
+
+  .section-eyebrow {
+    font-size: 7.5pt;
+  }
+
+  .section-title {
+    font-size: 13pt;
+  }
+
+  .section-subtitle {
+    display: none;
+  }
+
+  /* Expand all timeline details automatically in print */
+  .timeline {
+    padding-left: 14pt;
+    gap: 10pt;
+  }
+
+  .timeline::before {
+    left: 3pt;
+    background: #d4d4d8 !important;
+  }
+
+  .timeline-marker {
+    left: -14.5pt;
+    top: 10pt;
+    width: 7pt;
+    height: 7pt;
+    border-color: #52525b !important;
+  }
+
+  .timeline-item {
+    border: 0.75pt solid #d4d4d8;
+    border-radius: 0;
+    break-inside: avoid;
+  }
+
+  .timeline-header {
+    padding: 8pt 10pt;
+    gap: 4pt;
+  }
+
+  .timeline-details-wrap {
+    grid-template-rows: 1fr !important;
+  }
+
+  .timeline-bullets {
+    padding: 6pt 10pt 8pt;
+    gap: 4pt;
+    border-top: 0.5pt solid #e4e4e7;
+  }
+
+  .timeline-bullets li {
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+
+  .projects-grid,
+  .capabilities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8pt;
+  }
+
+  .project-card,
+  .capability-card,
+  .education-card,
+  .contact-card {
+    border: 0.75pt solid #d4d4d8;
+    border-radius: 0;
+    break-inside: avoid;
+    padding: 8pt 10pt;
+  }
+
+  .project-card.is-hidden {
+    display: flex !important;
+  }
+
+  .project-body {
+    padding: 0;
+    gap: 4pt;
+  }
+
+  .tag {
+    border: 0.5pt solid #d4d4d8;
+    padding: 1pt 4pt;
+    font-size: 7.5pt;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
